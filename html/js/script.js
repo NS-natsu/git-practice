@@ -31,6 +31,47 @@ document.addEventListener("click", (e) => {
   else if (button.closest("main")) handleMainButtonClick(button);
 });
 
+document.addEventListener("keydown", (e) => {
+  const el = new Set(["Shift", "Control", "Meta", "Alt"]);
+  if (el.has(e.key)) {
+    e.stopPropagation();
+    return;
+  }
+
+  // inputへの入力時制御
+  if (e.target.matches("input")) {
+    if ("()[]/\\".includes(e.key)) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+    return;
+  }
+
+  const key = keyCode(e);
+
+  const preventKeys = new Set([
+    "TAB", "Shift:TAB", //tabindex面倒なのでイベントを抑制
+    "Ctrl:A", "Ctrl:C", "Ctrl:X", // コピー・範囲選択系抑制
+    "ARROWUP", "ARROWDOWN", "ARROWLEFT", "ARROWRIGHT" // スクロール抑制
+  ]);
+
+  if (preventKeys.has(key)) {
+    e.preventDefault();
+  }
+
+  // 文字入力中以外最優先で実行されるコマンド群
+  const keyActions = {
+    "Shift:P": () => document.querySelector("#preset-toggle-button").click(),
+    "Shift:R": () => document.querySelector("#delete-all-counters").click()
+  };
+
+  if (key in keyActions) {
+    keyActions[key]();
+    e.stopPropagation();
+    e.preventDefault();
+  }
+}, { capture: true });
+
 enableDragSort();
 
 document.querySelector("dialog").addEventListener("close", (e) => {
@@ -48,13 +89,13 @@ document.querySelector("dialog > form").addEventListener("submit", (e) => {
   }
 });
 
-counterBoard.addEventListener("focus", (e) => {
-  if (!e.target.matches(".counter > .title > input")) return;
+document.addEventListener("focus", (e) => {
+  if (!e.target.matches("input")) return;
   e.target.dataset.previousTitle = e.target.value;
 }, { capture: true });
 
-counterBoard.addEventListener("blur", (e) => {
-  if (!e.target.matches(".counter > .title > input")) return;
+document.addEventListener("blur", (e) => {
+  if (!e.target.matches("input")) return;
   delete e.target.dataset.previousTitle;
 }, { capture: true });
 
@@ -69,6 +110,7 @@ counterBoard.addEventListener("keydown", (e) => {
         e.target.value = e.target.dataset.previousTitle;
         // fall through
       case "Enter":
+        e.stopPropagation();
         e.preventDefault();
         counter.focus();
         break;
@@ -77,16 +119,31 @@ counterBoard.addEventListener("keydown", (e) => {
     return;
   }
 
+  const key = keyCode(e);
+
   // 非title編集時操作定義
   const keyActions = {
-    "t": () => counter.querySelector(".title > input").focus(),
-    "r": () => counter.querySelector("button.reset-count").click(),
-    "ArrowUp": () => counter.querySelector("button.increment-count").click(),
-    "ArrowDown": () => counter.querySelector("button.decrement-count").click(),
+    "T": () => counter.querySelector(".title > input").focus(),
+    "R": () => counter.querySelector("button.reset-count").click(),
+    "Shift:D": () => {
+      const adjacentCounter = counter.nextElementSibling?.closest?.(".counter") ?? counter.previousElementSibling?.closest?.(".counter");
+        counter.remove();
+        if (adjacentCounter) adjacentCounter.focus();
+        else counterBoard.querySelector(".counter")?.focus?.();
+    },
+    "Shift:A": () => {
+      counterBoard.querySelector("#add-counter").click()
+      counterBoard.querySelector(".counter:last-of-type").focus();
+    },
+    "ARROWUP": () => counter.querySelector("button.increment-count").click(),
+    "ARROWDOWN": () => counter.querySelector("button.decrement-count").click(),
+    "ARROWLEFT": () => counter.previousElementSibling?.closest?.(".counter")?.focus?.(),
+    "ARROWRIGHT": () => counter.nextElementSibling?.closest?.(".counter")?.focus?.(),
   };
 
-  if (e.key in keyActions) {
-    keyActions[e.key]();
+  if (key in keyActions) {
+    keyActions[key]();
+    e.stopPropagation();
     e.preventDefault();
   }
 });
@@ -167,6 +224,14 @@ function handleMainButtonClick(button) {
 
     counter.focus({ focusVisible: true });
   }
+}
+
+/** @param {KeyboardEvent} event */
+function keyCode(event) {
+  return (event.shiftKey ? "Shift:" : "")
+    + (event.ctrlKey ? "Ctrl:" : "")
+    + (event.metaKey ? "Meta:" : "")
+    + event.key.toUpperCase();
 }
 
 function updateDialog(fieldSetId) {
