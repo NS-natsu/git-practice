@@ -33,6 +33,21 @@ document.addEventListener("click", (e) => {
 
 enableDragSort();
 
+document.querySelector("dialog").addEventListener("close", (e) => {
+  e.currentTarget.querySelector("form").replaceChildren();
+});
+
+document.querySelector("dialog > form").addEventListener("submit", (e) => {
+  const form = new FormData(e.target);
+  const fieldset = e.target.querySelector("fieldset");
+  switch (fieldset?.id) {
+    case "preset-name":
+      console.log(form.get("name"));
+      break;
+    default: break;
+  }
+});
+
 counterBoard.addEventListener("focus", (e) => {
   if (!e.target.matches(".counter > .title > input")) return;
   e.target.dataset.previousTitle = e.target.value;
@@ -109,6 +124,15 @@ function createCounterElement(initTitle = "", initCount = 0) {
 function handleHeaderButtonClick(button) {
   if (button.matches("#delete-all-counters")) {
     document.querySelectorAll(".counter").forEach((counter) => counter.remove());
+    return;
+  }
+
+  if (button.matches("#add-preset")) {
+    const dialog = updateDialog("preset-name");
+    if (!dialog) return;
+    dialog.showModal();
+    dialog.querySelector("input").focus();
+    return;
   }
 }
 
@@ -143,4 +167,16 @@ function handleMainButtonClick(button) {
 
     counter.focus({ focusVisible: true });
   }
+}
+
+function updateDialog(fieldSetId) {
+  const dialog = document.querySelector("dialog");
+  if (dialog.open) return;
+
+  const template = document.querySelector("template#modal-dialogs");
+  if (!template) return;
+
+  const presetCreateForm = template.content.cloneNode(true).querySelector(`fieldset#${fieldSetId.toString()}`);
+  dialog.querySelector("form").replaceChildren(presetCreateForm);
+  return dialog;
 }
