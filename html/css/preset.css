@@ -77,6 +77,8 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
   grid-template: "grip title remove" / 6px 1fr auto;
   align-items: center;
   gap: 5px;
+  width: 10rem;
+  height: 2rem;
   border-radius: 5px;
   padding: 3px 5px;
   background-color: #FFFFFF;
