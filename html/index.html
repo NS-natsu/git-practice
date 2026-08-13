@@ -21,7 +21,18 @@
 
         <div class="sortable" id="preset-board" popover>
           <div class="placeholder"></div>
-          <button data-anchor id="add-preset" type="button" tabindex="-1">+</button>
+          <div class="draggable preset">
+            <div class="drag-handle"></div>
+            <button class="load" type="button" popovertarget="preset-board" popovertargetaction="hide" tabindex="-1">
+              <span class="title">preset</span>
+            </button>
+            <button class="remove" type="button" tabindex="-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+            </button>
+          </div>
+          <button data-anchor id="add-preset" type="button" tabindex="-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+          </button>
         </div>
       </div>
       <button id="delete-all-counters" type="button">すべてのカウンターを削除</button>
@@ -33,7 +44,9 @@
           <button class="load" type="button" popovertarget="preset-board" popovertargetaction="hide" tabindex="-1">
             <span class="title">preset</span>
           </button>
-          <button class="remove" type="button" tabindex="-1">×</button>
+          <button class="remove" type="button" tabindex="-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+          </button>
         </div>
       </template>
     </header>
@@ -41,7 +54,9 @@
       <!-- カウンターを格納するコンテナ -->
       <div class="sortable" id="counter-board">
         <div class="placeholder"></div>
-        <button data-anchor id="add-counter" type="button" tabindex="-1">+</button>
+        <button data-anchor id="add-counter" type="button" tabindex="-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+        </button>
       </div>
 
       <!-- カウンター要素のテンプレート -->
@@ -54,10 +69,16 @@
             <input type="text" placeholder="counter" tabindex="-1"/>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
           </label>
-          <button class="remove" type="button" tabindex="-1">×</button>
-          <button class="decrement" type="button" tabindex="-1">-</button>
+          <button class="remove" type="button" tabindex="-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+          </button>
+          <button class="decrement" type="button" tabindex="-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="M200-440v-80h560v80H200Z"/></svg>
+          </button>
           <input class="display" type="number" value="0" tabindex="-1" readonly>
-          <button class="increment" type="button" tabindex="-1">+</button>
+          <button class="increment" type="button" tabindex="-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+          </button>
           <div class="drag-handle"></div>
         </div>
       </template>
