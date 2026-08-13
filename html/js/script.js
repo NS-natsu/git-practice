@@ -66,8 +66,8 @@ counterBoard.addEventListener("keydown", (e) => {
   const keyActions = {
     "t": () => counter.querySelector(".title > input").focus(),
     "r": () => counter.querySelector("button.reset").click(),
-    "ArrowUp": () => counter.querySelector("button.plus").click(),
-    "ArrowDown": () => counter.querySelector("button.minus").click(),
+    "ArrowUp": () => counter.querySelector("button.increment").click(),
+    "ArrowDown": () => counter.querySelector("button.decrement").click(),
   };
 
   if (e.key in keyActions) {
@@ -120,8 +120,8 @@ function handleMainButtonClick(button) {
 
   const counter = button.closest(".counter");
 
-  const isPlus = button.matches(".plus");
-  const isMinus = button.matches(".minus");
+  const isIncrement = button.matches(".increment");
+  const isDecrement = button.matches(".decrement");
   const isReset = button.matches(".reset");
   const isRemove = button.matches(".remove");
 
@@ -130,12 +130,12 @@ function handleMainButtonClick(button) {
     return;
   }
 
-  if (isPlus || isMinus || isReset) {
+  if (isIncrement || isDecrement || isReset) {
     const display = counter.querySelector("input.display");
 
-    if (isPlus) {
+    if (isIncrement) {
       display.valueAsNumber++;
-    } else if (isMinus) {
+    } else if (isDecrement) {
       display.valueAsNumber--;
     } else if (isReset) {
       display.valueAsNumber = 0;

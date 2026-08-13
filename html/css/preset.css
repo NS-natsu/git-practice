@@ -1,10 +1,10 @@
 header:has(> #preset-area) { anchor-name: --header-anchor; }
 
 #preset-area:has(#preset-board:popover-open) {
-  #preset-toggle-button::after { scale: 1 0.5; }
+  #toggle-preset-board::after { scale: 1 0.5; }
 }
 
-#preset-toggle-button {
+#toggle-preset-board {
   anchor-name: --preset-anchor;
   border-radius: 5px;
   padding-inline: 0.5rem;
@@ -74,7 +74,7 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
 
 .preset {
   display: grid;
-  grid-template: "grip title remove" / 6px 1fr auto;
+  grid-template: "grip load remove" / 6px 1fr auto;
   align-items: center;
   gap: 5px;
   width: 10rem;
@@ -93,8 +93,8 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
     background-size: 3px 3px;
   }
 
-  .title {
-    grid-area: title;
+  .load {
+    grid-area: load;
     text-align: left;
 
     &::after {

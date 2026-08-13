@@ -26,7 +26,7 @@
   display: grid;
   grid-template-areas:
     "reset title remove"
-    "minus display plus"
+    "decrement display increment"
     ". grip .";
   grid-template-rows: 3rem 3rem 1rem;
   grid-template-columns: 3rem 10rem 3rem;
@@ -63,9 +63,9 @@
   .reset { grid-area: reset; }
   .title { grid-area: title; }
   .remove { grid-area: remove; }
-  .minus { grid-area: minus; }
+  .decrement { grid-area: decrement; }
   .display { grid-area: display; }
-  .plus { grid-area: plus; }
+  .increment { grid-area: increment; }
   .drag-handle { grid-area: grip; }
 
   .display {
