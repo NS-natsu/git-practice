@@ -9,6 +9,9 @@
 }
 
 #add-counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   border-width: 5px;
   border-style: dashed;
   border-color: #FFFFFF;
@@ -19,6 +22,12 @@
   &:hover {
     border-color: #252525;
     color: #252525;
+  }
+
+  svg {
+    width: auto;
+    height: 2rem;
+    pointer-events: none;
   }
 }
 
@@ -51,10 +60,11 @@
     align-items: center;
     border-radius: 5px;
     background-color: #D9D9D9;
+    color: #252525;
     font-size: 2rem;
 
     svg {
-      width: 2rem;
+      width: auto;
       height: 2rem;
       pointer-events: none;
     }
