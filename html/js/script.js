@@ -65,9 +65,9 @@ counterBoard.addEventListener("keydown", (e) => {
   // 非title編集時操作定義
   const keyActions = {
     "t": () => counter.querySelector(".title > input").focus(),
-    "r": () => counter.querySelector("button.reset").click(),
-    "ArrowUp": () => counter.querySelector("button.increment").click(),
-    "ArrowDown": () => counter.querySelector("button.decrement").click(),
+    "r": () => counter.querySelector("button.reset-count").click(),
+    "ArrowUp": () => counter.querySelector("button.increment-count").click(),
+    "ArrowDown": () => counter.querySelector("button.decrement-count").click(),
   };
 
   if (e.key in keyActions) {
@@ -120,10 +120,10 @@ function handleMainButtonClick(button) {
 
   const counter = button.closest(".counter");
 
-  const isIncrement = button.matches(".increment");
-  const isDecrement = button.matches(".decrement");
-  const isReset = button.matches(".reset");
-  const isRemove = button.matches(".remove");
+  const isIncrement = button.matches(".increment-count");
+  const isDecrement = button.matches(".decrement-count");
+  const isReset = button.matches(".reset-count");
+  const isRemove = button.matches(".remove-counter");
 
   if (isRemove) {
     counter.remove();

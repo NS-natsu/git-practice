@@ -99,7 +99,7 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
     background-size: 3px 3px;
   }
 
-  .load {
+  .load-preset {
     grid-area: load;
     text-align: left;
 
@@ -112,7 +112,7 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
     }
   }
 
-  .remove {
+  .remove-preset {
     display: flex;
     justify-content: center;
     align-items: center;

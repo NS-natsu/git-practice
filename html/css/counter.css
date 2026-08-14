@@ -70,12 +70,12 @@
     }
   }
 
-  .reset { grid-area: reset; }
+  .reset-count { grid-area: reset; }
   .title { grid-area: title; }
-  .remove { grid-area: remove; }
-  .decrement { grid-area: decrement; }
+  .remove-counter { grid-area: remove; }
+  .decrement-count { grid-area: decrement; }
   .display { grid-area: display; }
-  .increment { grid-area: increment; }
+  .increment-count { grid-area: increment; }
   .drag-handle { grid-area: grip; }
 
   .display {

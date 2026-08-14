@@ -49,10 +49,10 @@
       <template id="preset-template">
         <div class="draggable preset">
           <div class="drag-handle"></div>
-          <button class="load" type="button" popovertarget="preset-board" popovertargetaction="hide" tabindex="-1">
+          <button class="load-preset" type="button" popovertarget="preset-board" popovertargetaction="hide" tabindex="-1">
             <span class="title">preset</span>
           </button>
-          <button class="remove" type="button" tabindex="-1">
+          <button class="remove-preset" type="button" tabindex="-1">
             <svg><use href="#icon-close"></svg>
           </button>
         </div>
@@ -70,21 +70,21 @@
       <!-- カウンター要素のテンプレート -->
       <template id="counter-template">
         <div class="draggable counter" tabindex="0">
-          <button class="reset" type="button" tabindex="-1">
+          <button class="reset-count" type="button" tabindex="-1">
             <svg><use href="#icon-refresh"></svg>
           </button>
           <label class="title">
             <input type="text" placeholder="counter" tabindex="-1"/>
             <svg><use href="#icon-pencil" /></svg>
           </label>
-          <button class="remove" type="button" tabindex="-1">
+          <button class="remove-counter" type="button" tabindex="-1">
             <svg><use href="#icon-close"></svg>
           </button>
-          <button class="decrement" type="button" tabindex="-1">
+          <button class="decrement-count" type="button" tabindex="-1">
             <svg><use href="#icon-minus"></svg>
           </button>
           <input class="display" type="number" value="0" tabindex="-1" readonly>
-          <button class="increment" type="button" tabindex="-1">
+          <button class="increment-count" type="button" tabindex="-1">
             <svg><use href="#icon-plus"></svg>
           </button>
           <div class="drag-handle"></div>
