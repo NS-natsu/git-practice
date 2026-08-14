@@ -41,6 +41,13 @@ document.addEventListener("keydown", (e) => {
 
   if (e.key === "Tab") {
     e.preventDefault();
+    return;
+  }
+
+  // inputへの入力時制御
+  if (e.target.matches("input") && "()[]/\\".includes(e.key)) {
+    e.stopPropagation();
+    e.preventDefault();
   }
 }, { capture: true });
 
