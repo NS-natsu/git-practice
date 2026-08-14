@@ -1,10 +1,10 @@
 header:has(> #preset-area) { anchor-name: --header-anchor; }
 
 #preset-area:has(#preset-board:popover-open) {
-  #preset-toggle-button::after { scale: 1 0.5; }
+  #toggle-preset-board::after { scale: 1 0.5; }
 }
 
-#preset-toggle-button {
+#toggle-preset-board {
   anchor-name: --preset-anchor;
   border-radius: 5px;
   padding-inline: 0.5rem;
@@ -70,11 +70,17 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
     cursor: not-allowed;
     filter: contrast(0.5);
   }
+
+  svg {
+    height: calc(2rem - 6px);
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
 }
 
 .preset {
   display: grid;
-  grid-template: "grip title remove" / 6px 1fr auto;
+  grid-template: "grip load remove" / 6px 1fr auto;
   align-items: center;
   gap: 5px;
   width: 10rem;
@@ -93,8 +99,8 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
     background-size: 3px 3px;
   }
 
-  .title {
-    grid-area: title;
+  .load-preset {
+    grid-area: load;
     text-align: left;
 
     &::after {
@@ -106,12 +112,22 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
     }
   }
 
-  .remove {
+  .remove-preset {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     grid-area: remove;
     height: 100%;
     aspect-ratio: 1;
     border-radius: 5px;
-    font-size: 1.5rem;
     background-color: #D9D9D9;
+    color: #252525;
+    font-size: 1.5rem;
+
+    svg {
+      height: 1.5rem;
+      aspect-ratio: 1;
+      pointer-events: none;
+    }
   }
 }

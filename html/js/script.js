@@ -65,9 +65,9 @@ counterBoard.addEventListener("keydown", (e) => {
   // 非title編集時操作定義
   const keyActions = {
     "t": () => counter.querySelector(".title > input").focus(),
-    "r": () => counter.querySelector("button.reset").click(),
-    "ArrowUp": () => counter.querySelector("button.plus").click(),
-    "ArrowDown": () => counter.querySelector("button.minus").click(),
+    "r": () => counter.querySelector("button.reset-count").click(),
+    "ArrowUp": () => counter.querySelector("button.increment-count").click(),
+    "ArrowDown": () => counter.querySelector("button.decrement-count").click(),
   };
 
   if (e.key in keyActions) {
@@ -120,22 +120,22 @@ function handleMainButtonClick(button) {
 
   const counter = button.closest(".counter");
 
-  const isPlus = button.matches(".plus");
-  const isMinus = button.matches(".minus");
-  const isReset = button.matches(".reset");
-  const isRemove = button.matches(".remove");
+  const isIncrement = button.matches(".increment-count");
+  const isDecrement = button.matches(".decrement-count");
+  const isReset = button.matches(".reset-count");
+  const isRemove = button.matches(".remove-counter");
 
   if (isRemove) {
     counter.remove();
     return;
   }
 
-  if (isPlus || isMinus || isReset) {
+  if (isIncrement || isDecrement || isReset) {
     const display = counter.querySelector("input.display");
 
-    if (isPlus) {
+    if (isIncrement) {
       display.valueAsNumber++;
-    } else if (isMinus) {
+    } else if (isDecrement) {
       display.valueAsNumber--;
     } else if (isReset) {
       display.valueAsNumber = 0;
