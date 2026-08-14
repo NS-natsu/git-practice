@@ -40,8 +40,8 @@ document.addEventListener("keydown", (e) => {
   }
 
   // ページ内のデフォルト操作を一部無効化
-  const preventKeys = new Set(["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
-  if (preventKeys.has(e.key)) {
+  const blockedKeys = new Set(["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+  if (blockedKeys.has(e.key)) {
     e.preventDefault();
   }
 
