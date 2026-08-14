@@ -31,6 +31,27 @@ document.addEventListener("click", (e) => {
   else if (button.closest("main")) handleMainButtonClick(button);
 });
 
+document.addEventListener("keydown", (e) => {
+  // 装飾キー単体は無視
+  const modifierKeys = new Set(["Shift", "Control", "Meta", "Alt"]);
+  if (modifierKeys.has(e.key)) {
+    e.stopPropagation();
+    return;
+  }
+
+  // ページ内のデフォルト操作を一部無効化
+  const preventKeys = new Set(["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+  if (preventKeys.has(e.key)) {
+    e.preventDefault();
+  }
+
+  // inputへの入力時制御
+  if (e.target.matches("input") && "()[]/\\".includes(e.key)) {
+    e.stopPropagation();
+    e.preventDefault();
+  }
+}, { capture: true });
+
 enableDragSort();
 
 counterBoard.addEventListener("focus", (e) => {
