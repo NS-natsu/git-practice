@@ -13,6 +13,23 @@
     <script src="./js/script.js" defer></script>
   </head>
   <body>
+    <svg style="display: none;">
+      <symbol id="icon-plus" viewBox="0 -960 960 960" fill="currentColor">
+        <path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/>
+      </symbol>
+      <symbol id="icon-minus" viewBox="0 -960 960 960" fill="currentColor">
+        <path d="M200-440v-80h560v80H200Z"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 -960 960 960" fill="currentColor">
+        <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/>
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 -960 960 960" fill="currentColor">
+        <path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-110h80v280H520v-80h168q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q77 0 139-44t87-116h84q-28 106-114 173t-196 67Z"/>
+      </symbol>
+      <symbol id="icon-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>
+      </symbol>
+    </svg>
     <header>
       <div id="preset-area">
         <button id="toggle-preset-board" popovertarget="preset-board" type="button">
@@ -22,7 +39,7 @@
         <div class="sortable" id="preset-board" popover>
           <div class="placeholder"></div>
           <button data-anchor id="add-preset" type="button" tabindex="-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+            <svg><use href="#icon-plus"></svg>
           </button>
         </div>
       </div>
@@ -36,7 +53,7 @@
             <span class="title">preset</span>
           </button>
           <button class="remove" type="button" tabindex="-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+            <svg><use href="#icon-close"></svg>
           </button>
         </div>
       </template>
@@ -46,7 +63,7 @@
       <div class="sortable" id="counter-board">
         <div class="placeholder"></div>
         <button data-anchor id="add-counter" type="button" tabindex="-1">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+          <svg><use href="#icon-plus"></svg>
         </button>
       </div>
 
@@ -54,21 +71,21 @@
       <template id="counter-template">
         <div class="draggable counter" tabindex="0">
           <button class="reset" type="button" tabindex="-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-110h80v280H520v-80h168q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q77 0 139-44t87-116h84q-28 106-114 173t-196 67Z"/></svg>
+            <svg><use href="#icon-refresh"></svg>
           </button>
           <label class="title">
             <input type="text" placeholder="counter" tabindex="-1"/>
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+            <svg><use href="#icon-pencil" /></svg>
           </label>
           <button class="remove" type="button" tabindex="-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+            <svg><use href="#icon-close"></svg>
           </button>
           <button class="decrement" type="button" tabindex="-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="M200-440v-80h560v80H200Z"/></svg>
+            <svg><use href="#icon-minus"></svg>
           </button>
           <input class="display" type="number" value="0" tabindex="-1" readonly>
           <button class="increment" type="button" tabindex="-1">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 -960 960 960" fill="currentColor"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+            <svg><use href="#icon-plus"></svg>
           </button>
           <div class="drag-handle"></div>
         </div>

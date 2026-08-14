@@ -72,8 +72,8 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
   }
 
   svg {
-    width: auto;
     height: calc(2rem - 6px);
+    aspect-ratio: 1;
     pointer-events: none;
   }
 }
@@ -125,8 +125,8 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
     font-size: 1.5rem;
 
     svg {
-      width: auto;
       height: 1.5rem;
+      aspect-ratio: 1;
       pointer-events: none;
     }
   }

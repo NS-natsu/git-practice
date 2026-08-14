@@ -25,8 +25,8 @@
   }
 
   svg {
-    width: auto;
     height: 2rem;
+    aspect-ratio: 1;
     pointer-events: none;
   }
 }
@@ -64,8 +64,8 @@
     font-size: 2rem;
 
     svg {
-      width: auto;
       height: 2rem;
+      aspect-ratio: 1;
       pointer-events: none;
     }
   }
@@ -117,7 +117,7 @@
 
   > svg {
     flex-shrink: 0;
-    width: auto;
-    stroke: color-mix(in srgb, currentColor 50%, #FFFFFF);
+    aspect-ratio: 1;
+    color: color-mix(in srgb, currentColor 50%, #FFFFFF);
   }
 }
