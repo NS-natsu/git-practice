@@ -195,7 +195,9 @@ function handleHeaderButtonClick(button) {
 
 function handleMainButtonClick(button) {
   if (button.matches("#add-counter")) {
-    counterBoard.insertBefore(createCounterElement(), button);
+    const counter = createCounterElement();
+    counterBoard.insertBefore(counter, button);
+    counter.focus({ focusVisible: true });
     return;
   }
 
