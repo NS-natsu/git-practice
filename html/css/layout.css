@@ -69,6 +69,40 @@ body {
   }
 }
 
+.add-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-style: dashed;
+  border-color: #FFFFFF;
+  border-radius: 5px;
+  color: #FFFFFF;
+
+  @media (hover: hover) {
+    &:enabled:hover {
+      border-color: #252525;
+      color: #252525;
+    }
+  }
+  @media (hover: none) {
+    &:enabled:active {
+      border-color: #252525;
+      color: #252525;
+    }
+  }
+
+  &:disabled {
+    background-color: inherit;
+    cursor: not-allowed;
+    filter: contrast(0.5);
+  }
+
+  > svg { 
+    height: 1em;
+    aspect-ratio: 1;
+  }
+}
+
 /* ドラッグ領域 */
 .sortable {
   display: grid;

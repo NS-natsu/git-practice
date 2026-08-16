@@ -49,33 +49,9 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
   &:not(:popover-open) { display: revert; }
 }
 
-#add-preset {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+#add-preset.add-item {
   border-width: 3px;
-  border-style: dashed;
-  border-color: #FFFFFF;
-  border-radius: 5px;
-  color: #FFFFFF;
   font-size: calc(2rem - 6px);
-
-  &:enabled:hover {
-    border-color: #252525;
-    color: #252525;
-  }
-
-  &:disabled {
-    background-color: inherit;
-    cursor: not-allowed;
-    filter: contrast(0.5);
-  }
-
-  svg {
-    height: calc(2rem - 6px);
-    aspect-ratio: 1;
-    pointer-events: none;
-  }
 }
 
 .preset {

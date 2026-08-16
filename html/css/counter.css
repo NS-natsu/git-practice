@@ -8,27 +8,11 @@
   margin: 10px;
 }
 
-#add-counter {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+#add-counter.add-item {
   border-width: 5px;
-  border-style: dashed;
-  border-color: #FFFFFF;
-  border-radius: 5px;
-  color: #FFFFFF;
   font-size: 2rem;
 
-  &:hover {
-    border-color: #252525;
-    color: #252525;
-  }
-
-  svg {
-    height: 2rem;
-    aspect-ratio: 1;
-    pointer-events: none;
-  }
+  &:disabled { background-color: #D9D9D9; }
 }
 
 #counter-board > .counter {
