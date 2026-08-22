@@ -73,6 +73,11 @@ body {
 .sortable {
   display: grid;
   user-select: none;
+
+  &:has([data-dragging]) {
+    overflow-anchor: none;
+  }
+
   * { user-select: none; }
 }
 
