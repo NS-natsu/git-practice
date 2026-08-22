@@ -77,7 +77,7 @@ body {
   &:has([data-dragging]) {
     overflow-anchor: none;
   }
-  
+
   * { user-select: none; }
 }
 
