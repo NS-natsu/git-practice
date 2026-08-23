@@ -62,7 +62,7 @@ function onDragStart(event) {
 
   const controller = new AbortController();
   /** @param {PointerEvent} */
-  const onDragEnd = ({ type: eventType }) => {
+  const onDragEnd = ({ type: eventType, pointerType }) => {
     controller.abort();
 
     if (eventType === "pointerup") {
@@ -73,7 +73,9 @@ function onDragStart(event) {
       element.removeAttribute("style");
     }
     dragTarget.toggleAttribute('data-dragging', false);
-    dragTarget.focus({ focusVisible: true });
+    if (pointerType === "mouse") {
+      dragTarget.focus({ focusVisible: true });
+    }
 
     enableDragSort();
   }
