@@ -30,6 +30,7 @@ header:has(> #preset-area) { anchor-name: --header-anchor; }
 }
 #preset-board.sortable {
   display: grid;
+  position: absolute;
   top: anchor(--header-anchor bottom);
   left: anchor(--preset-anchor left);
   grid-auto-rows: 2rem;
