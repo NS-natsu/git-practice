@@ -49,10 +49,16 @@ function onDragStart(event) {
     insertAnchor.style.order = otherDraggables.length;
   }
 
+  // offsetTop / offsetLeftによる丸め誤差の蓄積を抑える
+  const dragOffset = {
+    top: dragTarget.offsetTop - event.clientY,
+    left: dragTarget.offsetLeft - event.clientX,
+  };
+
   /** @param {PointerEvent} */
-  const onPointerMove = ({ movementX, movementY }) => {
-    dragTarget.style.top = `${dragTarget.offsetTop + movementY}px`;
-    dragTarget.style.left = `${dragTarget.offsetLeft + movementX}px`;
+  const onPointerMove = ({ clientX, clientY }) => {
+    dragTarget.style.top = `${dragOffset.top + clientY}px`;
+    dragTarget.style.left = `${dragOffset.left + clientX}px`;
 
     const orderDelta = getOrderDelta(dragTarget, placeholder, container);
     insertOrder = clampNumber(insertOrder + orderDelta, 0, otherDraggables.length);
