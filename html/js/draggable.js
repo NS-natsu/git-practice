@@ -51,14 +51,24 @@ function onDragStart(event) {
 
   // offsetTop / offsetLeftによる丸め誤差の蓄積を抑える
   const dragOffset = {
-    top: dragTarget.offsetTop - event.clientY,
-    left: dragTarget.offsetLeft - event.clientX,
+    top: dragTarget.offsetTop - event.clientY - window.scrollY,
+    left: dragTarget.offsetLeft - event.clientX - window.scrollX,
   };
 
-  /** @param {PointerEvent} */
+  /**
+   * @typedef {{clientX: number, clientY: number}} PointerPosition
+   * @type {PointerPosition}
+   */
+  let pointerPos = {
+    clientX: event.clientX,
+    clientY: event.clientY,
+  };
+
+  /** @param {PointerEvent | PointerPosition} */
   const onPointerMove = ({ clientX, clientY }) => {
-    dragTarget.style.top = `${dragOffset.top + clientY}px`;
-    dragTarget.style.left = `${dragOffset.left + clientX}px`;
+    pointerPos = { clientX, clientY };
+    dragTarget.style.top = `${dragOffset.top + clientY + window.scrollY}px`;
+    dragTarget.style.left = `${dragOffset.left + clientX + window.scrollX}px`;
 
     const orderDelta = getOrderDelta(dragTarget, placeholder, container);
     insertOrder = clampNumber(insertOrder + orderDelta, 0, otherDraggables.length);
@@ -88,6 +98,7 @@ function onDragStart(event) {
   document.addEventListener("pointerup", onDragEnd, { signal: controller.signal });
   document.addEventListener("pointercancel", onDragEnd, { signal: controller.signal });
   document.addEventListener("pointermove", onPointerMove, { signal: controller.signal });
+  document.addEventListener("scroll", () => onPointerMove(pointerPos), { signal: controller.signal });
 }
 
 /**
